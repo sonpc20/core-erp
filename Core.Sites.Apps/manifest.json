@@ -1,0 +1,47 @@
+{
+  "name": "PHẦN MỀM QUẢN LÝ DOANH NGHIỆP - SMART TECH WAY",
+  "short_name": "Smart Tech Way",
+  "id": "http://localhost:5151",
+  "start_url": "http://localhost:5151/Login.aspx",
+  "display": "fullscreen",
+  "background_color": "#ffffff",
+  "theme_color": "#edf2fa",
+  "description": "Phần mềm quản lý dành cho doanh nghiệp dành cho các ngành nghề du lịch, bán hàng, cửa hàng vải",
+  "categories": [ "Phần mềm du lịch", "Phần mềm bán hàng", "Quản lý kho", "Kế toán", "Kho vải" ],
+  "icons": [
+    {
+      "src": "/Web/Resources/images/logo/favicon-32x32.png",
+      "type": "image/png",
+      "sizes": "32x32"
+    },
+    {
+      "src": "/Web/Resources/images/logo/logo-128x128.png",
+      "type": "image/png",
+      "sizes": "128x128"
+    },
+    {
+      "src": "/Web/Resources/images/logo/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    },
+    {
+      "src": "/Web/Resources/images/logo/logo-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/Web/Resources/images/logo/logo-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/Web/Resources/images/screen/screen-1.png",
+      "sizes": "1920x964",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Bảng tin tổng hợp tình hình kinh doanh toàn công ty"
+    }
+  ]
+}

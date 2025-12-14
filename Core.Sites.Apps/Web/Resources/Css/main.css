@@ -1,0 +1,180 @@
+﻿/*
+* File include item demo only specific css only
+******************************************************************************/
+
+/*.menu .app-brand.demo { height: 50px; }*/
+/*.app-brand-logo.demo svg { width: 38px; height: 20px; }*/
+.app-brand-text.stw { font-size: 0.9rem; letter-spacing: 0.15px; }
+.authentication-wrapper .app-brand-text.stw { text-transform: capitalize; }
+
+/* ! For .layout-navbar-fixed added fix padding top to .layout-page */
+/* Default navbar */
+.layout-navbar-fixed .layout-wrapper:not(.layout-without-menu) .layout-page { padding-top: 64px !important; }
+
+/* Navbar page z-index issue solution */
+.content-wrapper .navbar { z-index: auto; }
+
+/*
+* Content
+******************************************************************************/
+
+.demo-blocks > * { display: block !important; }
+.demo-inline-spacing > * { margin: 1rem 0.375rem 0 0 !important; }
+
+/* ? .demo-vertical-spacing class is used to have vertical margins between elements. To remove margin-top from the first-child, use .demo-only-element class with .demo-vertical-spacing class. For example, we have used this class in forms-input-groups.html file. */
+.demo-vertical-spacing > * { margin-top: 1.25rem !important; margin-bottom: 0 !important; }
+.demo-vertical-spacing.demo-only-element > :first-child { margin-top: 0 !important; }
+.demo-vertical-spacing-lg > * { margin-top: 1.875rem !important; margin-bottom: 0 !important; }
+.demo-vertical-spacing-lg.demo-only-element > :first-child { margin-top: 0 !important; }
+.demo-vertical-spacing-xl > * { margin-top: 5rem !important; margin-bottom: 0 !important; }
+.demo-vertical-spacing-xl.demo-only-element > :first-child { margin-top: 0 !important; }
+
+/* Dropdown buttons going out of small screens */
+@media (max-width: 576px) 
+{
+    #dropdown-variation-demo .btn-group .text-truncate { width: 300px; position: relative; }
+        #dropdown-variation-demo .btn-group .text-truncate::after { position: absolute; top: 45%; right: 0.65rem; }
+}
+/*
+* Layout demo
+******************************************************************************/
+
+.layout-demo-wrapper { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-direction: column; flex-direction: column; margin-top: 1.25rem; }
+.layout-demo-placeholder img { width: 900px; }
+.layout-demo-info { text-align: center; margin-top: 1.25rem; }
+
+.e-toast-container { z-index: 1500 !important }
+
+/* fix group button */
+.button-group-fix { display: flex; align-items: stretch; /* hoặc center nếu muốn canh giữa */ gap: 0px; /* hoặc margin nhỏ nếu muốn tách */ }
+/*    .button-group-fix .e-btn,
+    .button-group-fix .e-split-btn-wrapper { border-radius: 0; }*/
+
+.e-menu-icon.ri { height:initial; }
+.flex-center { display: inline-flex; align-items: center; }
+span.required-star { color: var(--bs-danger); /* màu đỏ lấy từ Bootstrap, tương đương #ff4d49 */ font-style: italic; /* in nghiêng */}
+
+.e-grid .e-unboundcelldiv > button { border: 0px; background-color:transparent }
+.e-grid .link-button { color: #1d4ed8 !important; cursor: pointer }
+.e-pager div.e-parentmsgbar { padding-top: 10px !important }
+.e-toast-container .e-toast { padding: 10px 8px 15px 8px !important }
+    .e-toast-container .e-toast .e-toast-message .e-toast-content { padding-top: 8px }
+
+.e-dialog .e-dlg-header-content + .e-dlg-content { padding-bottom: 5px; padding-top: 5px !important }
+.e-dropdown-popup ul { padding: 0px !important }
+
+.select-input-has-button > span { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.select-input-has-button > button { border-top-left-radius: 0px; border-bottom-left-radius: 0px; border-left: 0px }
+.select-input-has-button .e-split-btn-wrapper { height: 32px; margin-top: 1px }
+.select-input-has-button .e-split-btn-wrapper .e-split-btn { border-top-left-radius: 0px; border-bottom-left-radius: 0px }
+
+.area-button-code-input > button { border-right: 0px; border-top: 0px; border-bottom: 0px }
+.form-images .fancybox-images, .fancybox-wrap .fancybox-images { list-style: none; padding: 0; margin: 0; display: flex; }
+    .form-images .fancybox-images > li, .fancybox-wrap .fancybox-images > li { position: relative; margin-right: 10px; background-repeat: no-repeat; background-position: center center; background-size: cover; border: 1px solid #fff; }
+        .form-images .fancybox-images > li > .del-icon, .fancybox-wrap .fancybox-images > li > .del-icon { display: none; right: 2px; position: absolute; top: 3px; z-index: 99; }
+        .form-images .fancybox-images > li:hover, .fancybox-wrap .fancybox-images > li:hover { cursor: pointer; border-color: #eee; }
+
+.form-images .fancybox-images > li:hover .del-icon { display: block; }
+.e-dlg-overlay { opacity: 0.4 !important }
+.e-toolbar { min-height: 40px !important; height: 40px !important }
+.e-tab .e-tab-header .e-toolbar-item:not(.e-separator) { height: 36px !important; min-height: 36px !important }
+.e-tab .e-tab-header .e-toolbar-item .e-tab-wrap { height: 36px !important }
+.e-tab .e-tab-header .e-toolbar-item.e-active .e-text-wrap { height: 36px !important }
+.e-tab .e-tab-header .e-toolbar-item .e-text-wrap { height: 36px !important }
+.e-tab .e-tab-header .e-toolbar-items { min-height: 36px !important }
+.e-tab .e-tab-header { border-bottom: 0px !important }
+.e-dlg-header { display:flex !important; align-items:center }
+.fs-5-5 { font-size: 1rem !important }
+.layout-navbar { block-size: unset }
+.layout-navbar-fixed .layout-wrapper:not(.layout-without-menu) .layout-page { padding-top: 40px !important }
+
+.e-grid .e-rowcell { font-size: 13px !important }
+.e-grid .e-rowcell.row-status:first-child { padding-left: 4px !important }
+.e-grid .e-rowcell.row-status { padding-right: 4px !important }
+.e-rowcell.row-status { position: relative; overflow: hidden; }
+    .e-rowcell.row-status .progress { position: absolute; top: 2px; bottom: 2px; left: 2px; right: 2px; margin: 0; height: calc(100% - 4px); display: flex; align-items: stretch; border-radius:0px }
+        .e-rowcell.row-status .progress .progress-bar:first-child { border-end-start-radius: 0px; border-start-start-radius: 0px }
+
+.e-grid .e-rowcell.td-input { padding-left: 1px !important; padding-right: 1px !important }
+
+input.e-input, textarea.e-input, .e-input-group, .e-input-group.e-control-wrapper, .e-input-group.e-disabled, .e-input-group.e-control-wrapper.e-disabled { font-size: 13px !important }
+.e-control, .e-css, .e-error { font-size: 13px !important }
+.e-grid .e-headercelldiv { font-size: 13px !important }
+
+.bg-gray           { color: #000; background-color: #d2d6de !important }
+.bg-black          { background-color: #111 !important }
+.bg-blue           { background-color: #0073b7 !important }
+.bg-navy           { background-color: #001f3f !important }
+.bg-teal           { background-color: #39cccc !important }
+.bg-olive          { background-color: #3d9970 !important }
+.bg-lime           { background-color: #01ff70 !important }
+.bg-orange         { background-color: #ff851b !important }
+.bg-fuchsia        { background-color: #f012be !important }
+.bg-purple         { background-color: #605ca8 !important }
+.bg-maroon         { background-color: #d81b60 !important }
+.bg-gray-active    { background-color: #b5bbc8 !important; color: #000;  }
+.bg-black-active   { background-color: #000 !important }
+.bg-blue-active    { background-color: #005384 !important }
+.bg-navy-active    { background-color: #001a35 !important }
+.bg-teal-active    { background-color: #30bbbb !important}
+.bg-olive-active   { background-color: #368763 !important }
+.bg-lime-active    { background-color: #00e765 !important }
+.bg-orange-active  { background-color: #ff7701 !important }
+.bg-fuchsia-active { background-color: #db0ead !important }
+.bg-purple-active  { background-color: #555299 !important }
+.bg-maroon-active  { background-color: #ca195a !important }
+.text-red          { color: #dd4b39 !important }
+.text-yellow       { color: #f39c12 !important }
+.text-aqua         { color: #00c0ef !important }
+.text-blue         { color: #0073b7 !important }
+.text-black        { color: #111 !important }
+.text-light-blue   { color: #0081c5 !important }
+.text-green        { color: #00a65a !important}
+.text-gray         { color: #d2d6de !important}
+.text-navy         { color: #001f3f !important }
+.text-teal         { color: #39cccc !important }
+.text-olive        { color: #3d9970 !important }
+.text-lime         { color: #01ff70 !important }
+.text-orange       { color: #ff851b !important }
+.text-fuchsia      { color: #f012be !important }
+.text-purple       { color: #605ca8 !important }
+.text-maroon       { color: #d81b60 !important }
+
+.bg-karry          { background-color: #FFE9D0 !important; }
+.bg-aqua-island    { background-color: #ACDFDA !important; }
+.bg-tana           { background-color: #DBDDC4 !important; }
+.bg-ebb            { background-color: #ECEAE8 !important; }
+.bg-concrete       { background-color: #F3F3F3; }
+.bg-alto           { background-color: #DDDDDD; }
+.bg-green          { background-color: #00a65a !important}
+.bg-yellow         { background-color: #f39c12 !important}
+.bg-red            { background-color:#dd4b39 !important }
+
+.tb-no-left .handsontable td:first-of-type { border-left: none }
+.tb-no-left .handsontable th:first-child { border-left: none; border-right:1px solid #ccc !important }
+.tb-no-left.no-scroll-tb .handsontable.ht_master .wtHolder { overflow: inherit !important }
+.border-without-top {border: 1px solid #cecece;border-top: none;}
+.handsontable.table-header-nowrap .relative { margin:auto; padding: 0px !important }
+.handsontable.table-header-nowrap th { white-space:unset!important;vertical-align:middle }
+
+.e-dlg-fullscreen.e-dialog { border-radius: 0px }
+.e-accordion .e-acrdn-item .e-acrdn-header .e-acrdn-header-content { font-size: 13px !important }
+.e-accordion .e-acrdn-item .e-acrdn-panel { font-size: 13px !important }
+.e-acrdn-content { padding-bottom: 0px !important }
+.menu-vertical .menu-sub .menu-link { padding-inline-start: 0.85rem !important }
+.menu .menu-sub > .menu-item > .menu-link::before { content:unset !important }
+
+/*.layout-navbar-fixed .layout-navbar.navbar-detached { inline-size: calc(100% - 1.5rem * 0.5 - var(--bs-menu-width)) !important; }*/
+.e-input-group { width: 100% }
+.handsontable td, .handsontable th { height: 25px !important; line-height: 25px !important; padding: 0px 6px !important }
+.e-dialog .e-dlg-content { font-size : 13px !important }
+.select-input-has-button .e-split-btn-wrapper { height: 33px !important; margin-top: 0px !important }
+
+.stw-tour-guide { box-shadow: rgba(33, 33, 33, 0.1) 0px 0px 1px 2px, rgba(33, 33, 33, 0.5) 0px 0px 0px 5000px !important; }
+
+.suggestion-items .suggestion-item:hover { color: unset !important }
+.search-headings { font-size: 13px !important }
+.aa-DetachedOverlay .aa-DetachedContainer { inline-size: 700px !important }
+
+@media (min-width: 1200px) { .layout-menu-collapsed:not(.layout-menu-offcanvas, .layout-menu-fixed-offcanvas) .layout-content-navbar .layout-menu { z-index: 1103 !important; } }
+.e-spinner-pane { z-index : 99999 !important; background-color:rgba(0,0,0,0.05) !important }

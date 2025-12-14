@@ -1,0 +1,2591 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{21994CA7-D222-4789-A96E-EF74762F6464}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Core.Sites.Apps</RootNamespace>
+    <AssemblyName>Core.Sites.Apps</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <UseGlobalApplicationHostFile />
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+    <TypeScriptToolsVersion>1.8</TypeScriptToolsVersion>
+    <Use64BitIISExpress />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AspAlliance.CacheManager">
+      <HintPath>..\Core\Refferences\AspAlliance.CacheManager.dll</HintPath>
+    </Reference>
+    <Reference Include="Aspose.Cells, Version=7.0.3.0, Culture=neutral, PublicKeyToken=12d8fa3d810c48da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Core\Refferences\Aspose.Cells.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.10.1.1\lib\net461\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="CKFinder, Version=2.4.1.2663, Culture=neutral, PublicKeyToken=579e7adc719a1423, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Web\Resources\ckfinder\bin\CKFinder.dll</HintPath>
+    </Reference>
+    <Reference Include="Core.StwLicense, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Core\Refferences\Core.StwLicense.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=6.2.7.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.2.7\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.15\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.4.3\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.3\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.2\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="Select.HtmlToPdf">
+      <HintPath>..\Core\Refferences\SelectPdf\Select.HtmlToPdf.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Doc, Version=5.2.12.54040, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Core\Refferences\Spire\Spire.Doc.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.License, Version=1.3.2.40, Culture=neutral, PublicKeyToken=b1144360237c8b3f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Core\Refferences\Spire\Spire.License.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Pdf, Version=3.1.15.54040, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Core\Refferences\Spire\Spire.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Activities" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Packaging, Version=9.0.0.8, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Packaging.9.0.8\lib\net462\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Text.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\UploadFileController.cs" />
+    <Compile Include="FileManager\AccessDetails.cs" />
+    <Compile Include="FileManager\AccessPermission.cs" />
+    <Compile Include="FileManager\DownloadHandler.ashx.cs">
+      <DependentUpon>DownloadHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\ErrorDetails.cs" />
+    <Compile Include="FileManager\FileDetails.cs" />
+    <Compile Include="FileManager\FileManagerDirectoryContent.cs" />
+    <Compile Include="FileManager\FileManagerHandler.ashx.cs">
+      <DependentUpon>FileManagerHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\FileManagerParams.cs" />
+    <Compile Include="FileManager\FileManagerResponse.cs" />
+    <Compile Include="FileManager\FilePathHelper.cs" />
+    <Compile Include="FileManager\FileProviderBase.cs" />
+    <Compile Include="FileManager\GetImageHandler.ashx.cs">
+      <DependentUpon>GetImageHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\ImageSize.cs" />
+    <Compile Include="FileManager\PhysicalFileProvider.cs" />
+    <Compile Include="FileManager\PhysicalFileProviderBase.cs" />
+    <Compile Include="FileManager\UploadHandler.ashx.cs">
+      <DependentUpon>UploadHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\AiDuLich\LoginAiDuLich.ascx.cs">
+      <DependentUpon>LoginAiDuLich.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\AiDuLich\LoginAiDuLich.ascx.designer.cs">
+      <DependentUpon>LoginAiDuLich.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\AiDuLich\LoginAiDuLichHeader.ascx.cs">
+      <DependentUpon>LoginAiDuLichHeader.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\AiDuLich\LoginAiDuLichHeader.ascx.designer.cs">
+      <DependentUpon>LoginAiDuLichHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\FormV2\LoginFormV2.ascx.cs">
+      <DependentUpon>LoginFormV2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\FormV2\LoginFormV2.ascx.designer.cs">
+      <DependentUpon>LoginFormV2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\FormV2\LoginFormV2Header.ascx.cs">
+      <DependentUpon>LoginFormV2Header.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\FormV2\LoginFormV2Header.ascx.designer.cs">
+      <DependentUpon>LoginFormV2Header.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\FormV3\LoginFormV3.ascx.cs">
+      <DependentUpon>LoginFormV3.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\FormV3\LoginFormV3.ascx.designer.cs">
+      <DependentUpon>LoginFormV3.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\FormV3\LoginFormV3Header.ascx.cs">
+      <DependentUpon>LoginFormV3Header.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\FormV3\LoginFormV3Header.ascx.designer.cs">
+      <DependentUpon>LoginFormV3Header.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\LoginBase.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\Material\LoginMaterial.ascx.cs">
+      <DependentUpon>LoginMaterial.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\Material\LoginMaterial.ascx.designer.cs">
+      <DependentUpon>LoginMaterial.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\Material\LoginMaterialHeader.ascx.cs">
+      <DependentUpon>LoginMaterialHeader.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\Material\LoginMaterialHeader.ascx.designer.cs">
+      <DependentUpon>LoginMaterialHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\Stway\LoginStway.ascx.cs">
+      <DependentUpon>LoginStway.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\Stway\LoginStway.ascx.designer.cs">
+      <DependentUpon>LoginStway.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Logins\Stway\LoginStwayHeader.ascx.cs">
+      <DependentUpon>LoginStwayHeader.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logins\Stway\LoginStwayHeader.ascx.designer.cs">
+      <DependentUpon>LoginStwayHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Main.aspx.cs">
+      <DependentUpon>Main.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Main.aspx.designer.cs">
+      <DependentUpon>Main.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\Ajax.aspx.cs">
+      <DependentUpon>Ajax.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Services\Ajax.aspx.designer.cs">
+      <DependentUpon>Ajax.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\Empty.aspx.cs">
+      <DependentUpon>Empty.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Services\Empty.aspx.designer.cs">
+      <DependentUpon>Empty.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\PageError.aspx.cs">
+      <DependentUpon>PageError.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Services\PageError.aspx.designer.cs">
+      <DependentUpon>PageError.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\Error404.aspx.cs">
+      <DependentUpon>Error404.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Services\Error404.aspx.designer.cs">
+      <DependentUpon>Error404.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\JsLabel.aspx.cs">
+      <DependentUpon>JsLabel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Services\JsLabel.aspx.designer.cs">
+      <DependentUpon>JsLabel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\Ping.aspx.cs">
+      <DependentUpon>Ping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Services\Ping.aspx.designer.cs">
+      <DependentUpon>Ping.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Logins\AiDuLich\LoginAiDuLich.ascx" />
+    <Content Include="Logins\AiDuLich\LoginAiDuLichHeader.ascx" />
+    <Content Include="Logins\AiDuLich\logo.png" />
+    <Content Include="Logins\FormV2\LoginFormV2.ascx" />
+    <Content Include="Logins\FormV2\LoginFormV2Header.ascx" />
+    <Content Include="Logins\FormV2\style.css" />
+    <Content Include="Logins\FormV3\LoginFormV3.ascx" />
+    <Content Include="Logins\FormV3\LoginFormV3Header.ascx" />
+    <Content Include="Logins\FormV3\SignUp_LogIn_Form.css" />
+    <Content Include="Logins\Material\LoginMaterial.ascx" />
+    <Content Include="Logins\Material\LoginMaterialHeader.ascx" />
+    <Content Include="Logins\Stway\css\style.css" />
+    <Content Include="Logins\Stway\images\b2.jpg" />
+    <Content Include="Logins\Stway\images\e-mail.png" />
+    <Content Include="Logins\Stway\images\password.png" />
+    <Content Include="Logins\Stway\images\tick.png" />
+    <Content Include="Logins\Stway\images\user.png" />
+    <Content Include="Logins\Stway\LoginStway.ascx" />
+    <Content Include="Logins\Stway\LoginStwayHeader.ascx" />
+    <Content Include="Services\Ping.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web\Controls\Accordions.ascx" />
+    <Content Include="Web\Controls\Content.ascx" />
+    <Content Include="Web\Controls\FormLogin.ascx" />
+    <Content Include="Web\Controls\FormLogin.js">
+      <DependentUpon>FormLogin.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Controls\FormSearch.ascx" />
+    <Content Include="Web\Controls\MenuLeft.ascx" />
+    <Content Include="Web\Controls\Menus\Menus.ascx" />
+    <Content Include="Web\Controls\Navbar.ascx" />
+    <Content Include="Web\Controls\ResourcesFooter.ascx" />
+    <Content Include="Web\Controls\ResourcesHeader.ascx" />
+    <Content Include="Web\Controls\RowCols.ascx" />
+    <Content Include="Web\Controls\Shared\MenuDefines.ascx" />
+    <Content Include="Web\Controls\Tabs.ascx" />
+    <Content Include="Web\Modules\Common\FormAssignPermission.js">
+      <DependentUpon>FormAssignPermission.cs</DependentUpon>
+    </Content>
+    <Content Include="Web\Modules\Common\FormAssignPermissionByMenuTop.ascx" />
+    <Content Include="Web\Modules\Common\FormAssignPermissionControl.ascx">
+      <DependentUpon>FormAssignPermission.cs</DependentUpon>
+    </Content>
+    <Content Include="Web\Modules\Common\FormFieldTemplateCopy.ascx" />
+    <Content Include="Web\Modules\Common\FormFieldTemplateCopy.js">
+      <DependentUpon>FormFieldTemplateCopy.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Modules\Common\OrgFilters.ascx" />
+    <Content Include="Web\Modules\Demos\DemoModule1.ascx" />
+    <Content Include="Web\Modules\Demos\DemoModule1.css">
+      <DependentUpon>DemoModule1.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Modules\Demos\DemoModule1.js">
+      <DependentUpon>DemoModule1.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Accounts\AccountBanks\ManageAccountBanks.ascx" />
+    <Content Include="Web\Projects\Core\Accounts\AccountBanks\ManageAccountBanks_FormEdit.ascx" />
+    <Content Include="Web\Projects\Core\Accounts\Accounts\ManageAccounts.ascx" />
+    <Content Include="Web\Projects\Core\Accounts\Accounts\ManageAccounts_FormEdit.ascx">
+      <DependentUpon>ManageAccounts.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Accounts\Currencies\ManageCurrencies.ascx" />
+    <Content Include="Web\Projects\Core\Accounts\Currencies\ManageCurrencies_FormEdit.ascx">
+      <DependentUpon>ManageCurrencies.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Accounts\ExchangeRates\ManageExchangeRates.ascx" />
+    <Content Include="Web\Projects\Core\Accounts\ExchangeRates\ManageExchangeRates_FormEdit.ascx">
+      <DependentUpon>ManageExchangeRates.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Companies\ManageCompanies.ascx" />
+    <Content Include="Web\Projects\Core\Companies\ManageCompanies.js">
+      <DependentUpon>ManageCompanies.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Companies\ManageCompanies_FormEdit.ascx">
+      <DependentUpon>ManageCompanies.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\CompanyBranches\ManageCompanyBranches.ascx" />
+    <Content Include="Web\Projects\Core\CompanyBranches\ManageCompanyBranches_FormEdit.ascx">
+      <DependentUpon>ManageCompanyBranches.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices.ascx" />
+    <Content Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices_FormEdit.ascx">
+      <DependentUpon>ManageCompanyPackageServices.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices_FormEdit.js">
+      <DependentUpon>ManageCompanyPackageServices_FormEdit.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\FormConfigBase.js">
+      <DependentUpon>FormConfigBase.cs</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\FormConfigEmail.ascx" />
+    <Content Include="Web\Projects\Core\Configs\FormConfigEmail.js">
+      <DependentUpon>FormConfigEmail.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\FormInitDataFirst.ascx" />
+    <Content Include="Web\Projects\Core\Configs\FormInitDataFirst.js">
+      <DependentUpon>FormInitDataFirst.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\ManageCompanyConfig2.ascx" />
+    <Content Include="Web\Projects\Core\Configs\ManageCompanyConfig2.js">
+      <DependentUpon>ManageCompanyConfig2.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\ManageCompanyConfig2_AccountConfig.ascx">
+      <DependentUpon>ManageCompanyConfig2.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\ManageCompanyConfig2_AccountConfig.js">
+      <DependentUpon>ManageCompanyConfig2_AccountConfig.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\ManageConfigs.js">
+      <DependentUpon>ManageConfigs.cs</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\ManageConfigsControl.ascx">
+      <DependentUpon>ManageConfigs.cs</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Configs\ManageGlobalConfigs.ascx" />
+    <Content Include="Web\Projects\Core\Configs\ManageGlobalConfigs_PageLoginConfig.ascx">
+      <DependentUpon>ManageGlobalConfigs.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Departments\ManageDepartments.ascx" />
+    <Content Include="Web\Projects\Core\Departments\ManageDepartments_FormEdit.ascx">
+      <DependentUpon>ManageDepartments.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\JobTitles\ManageJobTitles.ascx" />
+    <Content Include="Web\Projects\Core\JobTitles\ManageJobTitles.js">
+      <DependentUpon>ManageJobTitles.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\JobTitles\ManageJobTitles_FormEdit.ascx">
+      <DependentUpon>ManageJobTitles.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\JobTitles\ManageJobTitles_Pers.ascx">
+      <DependentUpon>ManageJobTitles.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\JobTitles\ManageJobTitles_Pers.js">
+      <DependentUpon>ManageJobTitles_Pers.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers.ascx" />
+    <Content Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers.js">
+      <DependentUpon>ManageJobTitleUsers.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers_FormEdit.ascx">
+      <DependentUpon>ManageJobTitleUsers.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Links\ManageLinks.ascx" />
+    <Content Include="Web\Projects\Core\Links\ManageLinks.js">
+      <DependentUpon>ManageLinks.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Links\ManageLinks_FormEdit.ascx">
+      <DependentUpon>ManageLinks.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\LogActions\FormViewLogActionDetail.ascx" />
+    <Content Include="Web\Projects\Core\LogActions\FormViewLogActionDetail.js">
+      <DependentUpon>FormViewLogActionDetail.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\LogActions\ManageLogActions.ascx" />
+    <Content Include="Web\Projects\Core\LogActions\ManageLogActions.js">
+      <DependentUpon>ManageLogActions.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\LoginLogs\ManageLoginLogs.ascx" />
+    <Content Include="Web\Projects\Core\Notifications\ManageNotifications.ascx" />
+    <Content Include="Web\Projects\Core\Notifications\ManageNotifications_FormEdit.ascx">
+      <DependentUpon>ManageNotifications.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Notifications\ManageNotifications_FormEdit.js">
+      <DependentUpon>ManageNotifications_FormEdit.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Notifications\ManageNotifycationByUser.ascx" />
+    <Content Include="Web\Projects\Core\Notifications\ManageNotifycationByUser.js">
+      <DependentUpon>ManageNotifycationByUser.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\PackageServices\ManagePackageServices.ascx" />
+    <Content Include="Web\Projects\Core\PackageServices\ManagePackageServices.js">
+      <DependentUpon>ManagePackageServices.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\PackageServices\ManagePackageServices_FormEdit.ascx">
+      <DependentUpon>ManagePackageServices.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\PackageServices\ManagePackageServices_Pers.ascx">
+      <DependentUpon>ManagePackageServices.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\PackageServices\ManagePackageServices_Pers.js">
+      <DependentUpon>ManagePackageServices_Pers.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Users\FormGotoUser.ascx" />
+    <Content Include="Web\Projects\Core\Users\FormGotoUser.js">
+      <DependentUpon>FormGotoUser.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Users\FormUpdateUser.ascx" />
+    <Content Include="Web\Projects\Core\Users\FormUpdateUser.js">
+      <DependentUpon>FormUpdateUser.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Users\ManageUsers.ascx" />
+    <Content Include="Web\Projects\Core\Users\ManageUsers.js">
+      <DependentUpon>ManageUsers.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\Users\ManageUsers_FormEdit.ascx">
+      <DependentUpon>ManageUsers.ascx</DependentUpon>
+    </Content>
+    <Content Include="Web\Projects\Core\WeakPasswords\ManageWeakPasswords.ascx" />
+    <Content Include="Web\Projects\Core\WeakPasswords\ManageWeakPasswords_FormEdit.ascx" />
+    <Content Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups.ascx" />
+    <Content Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups.js" />
+    <Content Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups_FormEdit.ascx" />
+    <Content Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources.ascx" />
+    <Content Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources.js" />
+    <Content Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources_FormEdit.ascx" />
+    <Content Include="Web\Projects\CRM\Partners\ManagePartners.ascx" />
+    <Content Include="Web\Projects\CRM\Partners\ManagePartners.js" />
+    <Content Include="Web\Projects\CRM\Partners\ManagePartners_FormEdit.ascx" />
+    <Content Include="Web\Projects\CRM\Partners\ManagePartners_FormEdit.js" />
+    <Content Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes.ascx" />
+    <Content Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes.js" />
+    <Content Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes_FormEdit.ascx" />
+    <Content Include="Web\Resources\ckfinder\bin\CKFinder.dll" />
+    <Content Include="Web\Resources\Css\main.css" />
+    <Content Include="Web\Resources\es\dist\bds-dark.css" />
+    <Content Include="Web\Resources\es\dist\bds.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap-dark.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap4.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap5-dark.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap5.3-dark.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap5.3.css" />
+    <Content Include="Web\Resources\es\dist\bootstrap5.css" />
+    <Content Include="Web\Resources\es\dist\ej2-pdfviewer-lib\pdfium.js" />
+    <Content Include="Web\Resources\es\dist\ej2.min.js" />
+    <Content Include="Web\Resources\es\dist\fabric-dark.css" />
+    <Content Include="Web\Resources\es\dist\fabric.css" />
+    <Content Include="Web\Resources\es\dist\fluent-dark.css" />
+    <Content Include="Web\Resources\es\dist\fluent.css" />
+    <Content Include="Web\Resources\es\dist\fluent2-dark.css" />
+    <Content Include="Web\Resources\es\dist\fluent2-highcontrast.css" />
+    <Content Include="Web\Resources\es\dist\fluent2.css" />
+    <Content Include="Web\Resources\es\dist\fuse.min.js" />
+    <Content Include="Web\Resources\es\dist\highcontrast.css" />
+    <Content Include="Web\Resources\es\dist\locale-string.js" />
+    <Content Include="Web\Resources\es\dist\material-dark.css" />
+    <Content Include="Web\Resources\es\dist\material.css" />
+    <Content Include="Web\Resources\es\dist\material3-dark.css" />
+    <Content Include="Web\Resources\es\dist\material3.css" />
+    <Content Include="Web\Resources\es\dist\tailwind-dark.css" />
+    <Content Include="Web\Resources\es\dist\tailwind.css" />
+    <Content Include="Web\Resources\es\dist\tailwind3-dark.css" />
+    <Content Include="Web\Resources\es\dist\tailwind3.css" />
+    <Content Include="Web\Resources\es\dist\tailwind4-dark.css" />
+    <Content Include="Web\Resources\es\dist\tailwind4.css" />
+    <Content Include="Web\Resources\Images\1.png" />
+    <Content Include="Web\Resources\Images\en.png" />
+    <Content Include="Web\Resources\Images\Logo_48x48.png" />
+    <Content Include="Web\Resources\Images\noimage.png" />
+    <Content Include="Web\Resources\Images\vn.png" />
+    <Content Include="Web\Resources\material\vendor\css\core.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-academy-details.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-academy.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-calendar.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-chat.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-ecommerce-dashboard.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-ecommerce.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-email.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-invoice-print.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-invoice.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-kanban.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-logistics-dashboard.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\app-logistics-fleet.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\cards-gamifications.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\cards-statistics.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\dashboards-crm.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\front-page-help-center.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\front-page-landing.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\front-page-payment.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\front-page-pricing.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\front-page.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\page-auth.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\page-faq.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\page-icons.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\page-misc.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\page-pricing.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\page-profile.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\ui-carousel.css" />
+    <Content Include="Web\Resources\material\vendor\css\pages\wizard-ex-checkout.css" />
+    <Content Include="Web\Resources\material\vendor\fonts\flag-icons.css" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ad.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ae.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\af.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ag.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ai.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\al.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\am.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ao.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\aq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ar.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\arab.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\as.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\asean.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\at.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\au.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\aw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ax.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\az.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ba.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\be.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\br.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bs.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\by.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\bz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ca.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cefta.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ch.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ci.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ck.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\co.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\cz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\de.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\dg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\dj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\dk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\dm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\do.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\dz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\eac.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ec.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ee.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\eg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\eh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\er.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\es-ct.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\es-ga.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\es-pv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\es.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\et.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\eu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\fi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\fj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\fk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\fm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\fo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\fr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ga.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gb-eng.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gb-nir.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gb-sct.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gb-wls.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ge.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gs.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\gy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\hk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\hm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\hn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\hr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ht.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\hu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ic.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\id.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ie.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\il.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\im.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\in.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\io.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\iq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ir.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\is.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\it.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\je.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\jm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\jo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\jp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ke.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ki.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\km.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ky.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\kz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\la.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\li.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ls.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\lv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ly.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ma.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\md.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\me.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ml.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ms.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\my.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\mz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\na.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\nc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ne.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\nf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ng.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ni.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\nl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\no.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\np.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\nr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\nu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\nz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\om.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pa.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pe.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ph.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ps.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\pw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\py.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\qa.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\re.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ro.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\rs.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ru.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\rw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sa.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\se.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sh-ac.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sh-hl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sh-ta.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\si.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\so.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ss.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\st.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\sz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\td.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\th.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\to.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\tz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ua.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ug.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\um.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\un.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\us.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\uy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\uz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\va.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\vc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ve.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\vg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\vi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\vn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\vu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\wf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ws.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\xk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\xx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\ye.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\yt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\za.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\zm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\1x1\zw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ad.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ae.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\af.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ag.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ai.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\al.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\am.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ao.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\aq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ar.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\arab.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\as.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\asean.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\at.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\au.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\aw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ax.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\az.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ba.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\be.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\br.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bs.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\by.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\bz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ca.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cefta.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ch.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ci.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ck.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\co.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\cz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\de.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\dg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\dj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\dk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\dm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\do.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\dz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\eac.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ec.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ee.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\eg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\eh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\er.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\es-ct.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\es-ga.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\es-pv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\es.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\et.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\eu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\fi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\fj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\fk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\fm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\fo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\fr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ga.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gb-eng.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gb-nir.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gb-sct.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gb-wls.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ge.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gs.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\gy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\hk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\hm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\hn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\hr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ht.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\hu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ic.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\id.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ie.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\il.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\im.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\in.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\io.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\iq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ir.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\is.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\it.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\je.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\jm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\jo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\jp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ke.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ki.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\km.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ky.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\kz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\la.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\li.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ls.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\lv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ly.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ma.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\md.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\me.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ml.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mo.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mp.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mq.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ms.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\my.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\mz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\na.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\nc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ne.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\nf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ng.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ni.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\nl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\no.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\np.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\nr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\nu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\nz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\om.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pa.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pe.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ph.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ps.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\pw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\py.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\qa.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\re.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ro.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\rs.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ru.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\rw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sa.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sb.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sd.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\se.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sh-ac.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sh-hl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sh-ta.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sh.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\si.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\so.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ss.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\st.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\sz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\td.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\th.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tj.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tl.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\to.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tr.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tv.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\tz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ua.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ug.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\um.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\un.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\us.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\uy.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\uz.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\va.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\vc.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ve.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\vg.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\vi.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\vn.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\vu.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\wf.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ws.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\xk.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\xx.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\ye.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\yt.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\za.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\zm.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\flags\4x3\zw.svg" />
+    <Content Include="Web\Resources\material\vendor\fonts\iconify-icons.css" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\content-compact.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\content-wide.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\direction-ltr.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\direction-rtl.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\horizontal-fixed.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\horizontal-static.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\layouts-collapsed.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\layouts-expanded.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\navbar-hidden.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\navbar-static.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\navbar-sticky.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\skin-border.svg" />
+    <Content Include="Web\Resources\material\vendor\img\customizer\skin-default.svg" />
+    <Content Include="Web\Resources\material\vendor\img\favicon\favicon.ico" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\3d-select-solid.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\bg-left-icon-dark.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\bg-left-icon-light.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\bg-right-icon-dark.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\bg-right-icon-light.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\edit.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\google-docs.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\laptop-charging.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\lifebelt.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\list-arrow-icon.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\section-title-icon.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\smiling-icon.png" />
+    <Content Include="Web\Resources\material\vendor\img\front-pages\icons\transition-up.png" />
+    <Content Include="Web\Resources\material\vendor\img\illustrations\auth-basic-login-mask-light.png" />
+    <Content Include="Web\Resources\material\vendor\js\bootstrap.js" />
+    <Content Include="Web\Resources\material\vendor\js\config.js" />
+    <Content Include="Web\Resources\material\vendor\js\dropdown-hover.js" />
+    <Content Include="Web\Resources\material\vendor\js\helpers.js" />
+    <Content Include="Web\Resources\material\vendor\js\main.js" />
+    <Content Include="Web\Resources\material\vendor\js\mega-dropdown.js" />
+    <Content Include="Web\Resources\material\vendor\js\menu.js" />
+    <Content Include="Web\Resources\material\vendor\js\template-customizer.js" />
+    <Content Include="Web\Resources\material\vendor\libs\%40algolia\autocomplete-js.js" />
+    <Content Include="Web\Resources\material\vendor\libs\%40form-validation\auto-focus.js" />
+    <Content Include="Web\Resources\material\vendor\libs\%40form-validation\bootstrap5.js" />
+    <Content Include="Web\Resources\material\vendor\libs\%40form-validation\form-validation.css" />
+    <Content Include="Web\Resources\material\vendor\libs\%40form-validation\popular.js" />
+    <Content Include="Web\Resources\material\vendor\libs\animate-css\animate.css" />
+    <Content Include="Web\Resources\material\vendor\libs\animate-on-scroll\animate-on-scroll.css" />
+    <Content Include="Web\Resources\material\vendor\libs\animate-on-scroll\animate-on-scroll.js" />
+    <Content Include="Web\Resources\material\vendor\libs\apex-charts\apex-charts.css" />
+    <Content Include="Web\Resources\material\vendor\libs\apex-charts\apexcharts.js" />
+    <Content Include="Web\Resources\material\vendor\libs\bloodhound\bloodhound.js" />
+    <Content Include="Web\Resources\material\vendor\libs\bootstrap-daterangepicker\bootstrap-daterangepicker.css" />
+    <Content Include="Web\Resources\material\vendor\libs\bootstrap-daterangepicker\bootstrap-daterangepicker.js" />
+    <Content Include="Web\Resources\material\vendor\libs\bootstrap-select\bootstrap-select.css" />
+    <Content Include="Web\Resources\material\vendor\libs\bootstrap-select\bootstrap-select.js" />
+    <Content Include="Web\Resources\material\vendor\libs\bs-stepper\bs-stepper.css" />
+    <Content Include="Web\Resources\material\vendor\libs\bs-stepper\bs-stepper.js" />
+    <Content Include="Web\Resources\material\vendor\libs\chartjs\chartjs.css" />
+    <Content Include="Web\Resources\material\vendor\libs\chartjs\chartjs.js" />
+    <Content Include="Web\Resources\material\vendor\libs\cleave-zen\cleave-zen.js" />
+    <Content Include="Web\Resources\material\vendor\libs\clipboard\clipboard.js" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-bs5\datatables-bootstrap5.js" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-bs5\datatables.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-buttons-bs5\buttons.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-fixedcolumns-bs5\fixedcolumns.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-fixedheader-bs5\fixedheader.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-responsive-bs5\responsive.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-rowgroup-bs5\rowgroup.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\datatables-select-bs5\select.bootstrap5.css" />
+    <Content Include="Web\Resources\material\vendor\libs\dropzone\dropzone.css" />
+    <Content Include="Web\Resources\material\vendor\libs\dropzone\dropzone.js" />
+    <Content Include="Web\Resources\material\vendor\libs\flatpickr\flatpickr.css" />
+    <Content Include="Web\Resources\material\vendor\libs\flatpickr\flatpickr.js" />
+    <Content Include="Web\Resources\material\vendor\libs\fullcalendar\fullcalendar.css" />
+    <Content Include="Web\Resources\material\vendor\libs\fullcalendar\fullcalendar.js" />
+    <Content Include="Web\Resources\material\vendor\libs\hammer\hammer.js" />
+    <Content Include="Web\Resources\material\vendor\libs\highlight\highlight-github.css" />
+    <Content Include="Web\Resources\material\vendor\libs\highlight\highlight.css" />
+    <Content Include="Web\Resources\material\vendor\libs\highlight\highlight.js" />
+    <Content Include="Web\Resources\material\vendor\libs\i18n\i18n.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jkanban\jkanban.css" />
+    <Content Include="Web\Resources\material\vendor\libs\jkanban\jkanban.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jquery-idletimer\jquery-idletimer.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jquery-repeater\jquery-repeater.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jquery-timepicker\jquery-timepicker.css" />
+    <Content Include="Web\Resources\material\vendor\libs\jquery-timepicker\jquery-timepicker.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jquery\jquery.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\jstree.css" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\jstree.js" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\themes\default-dark\32px.png" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\themes\default-dark\40px.png" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\themes\default-dark\throbber.gif" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\themes\default\32px.png" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\themes\default\40px.png" />
+    <Content Include="Web\Resources\material\vendor\libs\jstree\themes\default\throbber.gif" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\images\layers-2x.png" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\images\layers.png" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\images\marker-icon-2x.png" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\images\marker-icon.png" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\images\marker-shadow.png" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\leaflet.css" />
+    <Content Include="Web\Resources\material\vendor\libs\leaflet\leaflet.js" />
+    <Content Include="Web\Resources\material\vendor\libs\mapbox-gl\mapbox-gl.css" />
+    <Content Include="Web\Resources\material\vendor\libs\mapbox-gl\mapbox-gl.js" />
+    <Content Include="Web\Resources\material\vendor\libs\masonry\masonry.js" />
+    <Content Include="Web\Resources\material\vendor\libs\maxLength\maxLength.css" />
+    <Content Include="Web\Resources\material\vendor\libs\moment\moment.js" />
+    <Content Include="Web\Resources\material\vendor\libs\node-waves\node-waves.css" />
+    <Content Include="Web\Resources\material\vendor\libs\node-waves\node-waves.js" />
+    <Content Include="Web\Resources\material\vendor\libs\notiflix\notiflix.css" />
+    <Content Include="Web\Resources\material\vendor\libs\notiflix\notiflix.js" />
+    <Content Include="Web\Resources\material\vendor\libs\notyf\notyf.css" />
+    <Content Include="Web\Resources\material\vendor\libs\notyf\notyf.js" />
+    <Content Include="Web\Resources\material\vendor\libs\nouislider\nouislider.css" />
+    <Content Include="Web\Resources\material\vendor\libs\nouislider\nouislider.js" />
+    <Content Include="Web\Resources\material\vendor\libs\numeral\numeral.js" />
+    <Content Include="Web\Resources\material\vendor\libs\perfect-scrollbar\perfect-scrollbar.css" />
+    <Content Include="Web\Resources\material\vendor\libs\perfect-scrollbar\perfect-scrollbar.js" />
+    <Content Include="Web\Resources\material\vendor\libs\pickr\pickr-themes.css" />
+    <Content Include="Web\Resources\material\vendor\libs\pickr\pickr.js" />
+    <Content Include="Web\Resources\material\vendor\libs\plyr\plyr.css" />
+    <Content Include="Web\Resources\material\vendor\libs\plyr\plyr.js" />
+    <Content Include="Web\Resources\material\vendor\libs\popper\popper.js" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\editor.css" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\katex.css" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\katex.js" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\quill.js" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\typography.css" />
+    <Content Include="Web\Resources\material\vendor\libs\raty-js\raty-js.css" />
+    <Content Include="Web\Resources\material\vendor\libs\raty-js\raty-js.js" />
+    <Content Include="Web\Resources\material\vendor\libs\select2\select2.css" />
+    <Content Include="Web\Resources\material\vendor\libs\select2\select2.js" />
+    <Content Include="Web\Resources\material\vendor\libs\shepherd\shepherd.css" />
+    <Content Include="Web\Resources\material\vendor\libs\shepherd\shepherd.js" />
+    <Content Include="Web\Resources\material\vendor\libs\sortablejs\sortable.js" />
+    <Content Include="Web\Resources\material\vendor\libs\spinkit\spinkit.css" />
+    <Content Include="Web\Resources\material\vendor\libs\sweetalert2\sweetalert2.css" />
+    <Content Include="Web\Resources\material\vendor\libs\sweetalert2\sweetalert2.js" />
+    <Content Include="Web\Resources\material\vendor\libs\swiper\swiper.css" />
+    <Content Include="Web\Resources\material\vendor\libs\swiper\swiper.js" />
+    <Content Include="Web\Resources\material\vendor\libs\tagify\tagify.css" />
+    <Content Include="Web\Resources\material\vendor\libs\tagify\tagify.js" />
+    <Content Include="Web\Resources\material\vendor\libs\typeahead-js\typeahead.css" />
+    <Content Include="Web\Resources\material\vendor\libs\typeahead-js\typeahead.js" />
+    <Content Include="Web\Resources\Plugins\fancybox\fancybox.min.css" />
+    <Content Include="Web\Resources\Plugins\fancybox\fancybox.umd.js" />
+    <Content Include="Web\Resources\Plugins\handsontable-6.2.2\handsontable.full.min.css" />
+    <Content Include="Web\Resources\Plugins\handsontable-6.2.2\handsontable.full.min.js" />
+    <Content Include="Web\Resources\Plugins\introjs\css.css" />
+    <Content Include="Web\Resources\Plugins\introjs\js.js" />
+    <Content Include="Web\Resources\Plugins\jquery.cookie\jquery.cookie.js" />
+    <Content Include="Web\Resources\Plugins\jquery.cookie\jquery.cookie.min.js" />
+    <Content Include="Web\Resources\Plugins\signalR\jquery.signalR-2.3.0.min.js" />
+    <Content Include="Web\Resources\Scripts\Core.js" />
+    <Content Include="Web\Resources\Scripts\GridHot.Inputs.js" />
+    <Content Include="Web\Resources\Scripts\GridHot.js" />
+    <Content Include="Web\Resources\Scripts\Hub.js" />
+    <Content Include="Web\Resources\Scripts\jquery.pathchange.js" />
+    <Content Include="manifest.json" />
+    <Content Include="FileManager\FileManagerHandler.ashx" />
+    <Content Include="FileManager\UploadHandler.ashx" />
+    <Content Include="FileManager\DownloadHandler.ashx" />
+    <Content Include="FileManager\GetImageHandler.ashx" />
+    <Compile Include="Web\Controls\Accordions.ascx.cs">
+      <DependentUpon>Accordions.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\Accordions.ascx.designer.cs">
+      <DependentUpon>Accordions.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\Content.ascx.cs">
+      <DependentUpon>Content.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\Content.ascx.designer.cs">
+      <DependentUpon>Content.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\FormLogin.ascx.cs">
+      <DependentUpon>FormLogin.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\FormLogin.ascx.designer.cs">
+      <DependentUpon>FormLogin.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\FormSearch.ascx.cs">
+      <DependentUpon>FormSearch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\FormSearch.ascx.designer.cs">
+      <DependentUpon>FormSearch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\HeaderSearch.cs" />
+    <Compile Include="Web\Controls\HeaderSearch_Menu.cs" />
+    <Compile Include="Web\Controls\HeaderSearch_User.cs" />
+    <Compile Include="Web\Controls\MenuLeft.ascx.cs">
+      <DependentUpon>MenuLeft.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\MenuLeft.ascx.designer.cs">
+      <DependentUpon>MenuLeft.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\Menus\Menus.ascx.cs">
+      <DependentUpon>Menus.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\Menus\Menus.ascx.designer.cs">
+      <DependentUpon>Menus.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\Navbar.ascx.cs">
+      <DependentUpon>Navbar.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\Navbar.ascx.designer.cs">
+      <DependentUpon>Navbar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\ResourcesFooter.ascx.cs">
+      <DependentUpon>ResourcesFooter.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\ResourcesFooter.ascx.designer.cs">
+      <DependentUpon>ResourcesFooter.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\ResourcesHeader.ascx.cs">
+      <DependentUpon>ResourcesHeader.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\ResourcesHeader.ascx.designer.cs">
+      <DependentUpon>ResourcesHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\RowCols.ascx.cs">
+      <DependentUpon>RowCols.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\RowCols.ascx.designer.cs">
+      <DependentUpon>RowCols.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\Shared\MenuDefines.ascx.cs">
+      <DependentUpon>MenuDefines.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\Shared\MenuDefines.ascx.designer.cs">
+      <DependentUpon>MenuDefines.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Controls\Tabs.ascx.cs">
+      <DependentUpon>Tabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Controls\Tabs.ascx.designer.cs">
+      <DependentUpon>Tabs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormAssignPermission.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormAssignPermissionByMenuTop.ascx.cs">
+      <DependentUpon>FormAssignPermissionByMenuTop.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormAssignPermissionByMenuTop.ascx.designer.cs">
+      <DependentUpon>FormAssignPermissionByMenuTop.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormAssignPermissionControl.ascx.cs">
+      <DependentUpon>FormAssignPermissionControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormAssignPermissionControl.ascx.designer.cs">
+      <DependentUpon>FormAssignPermissionControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormFieldTemplateCopy.ascx.cs">
+      <DependentUpon>FormFieldTemplateCopy.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Modules\Common\FormFieldTemplateCopy.ascx.designer.cs">
+      <DependentUpon>FormFieldTemplateCopy.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Modules\Common\OrgFilters.ascx.cs">
+      <DependentUpon>OrgFilters.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Modules\Common\OrgFilters.ascx.designer.cs">
+      <DependentUpon>OrgFilters.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Modules\Demos\DemoModule1.ascx.cs">
+      <DependentUpon>DemoModule1.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Modules\Demos\DemoModule1.ascx.designer.cs">
+      <DependentUpon>DemoModule1.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\AccountBanks\ManageAccountBanks.ascx.cs">
+      <DependentUpon>ManageAccountBanks.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\AccountBanks\ManageAccountBanks.ascx.designer.cs">
+      <DependentUpon>ManageAccountBanks.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\AccountBanks\ManageAccountBanks_FormEdit.ascx.cs">
+      <DependentUpon>ManageAccountBanks_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\AccountBanks\ManageAccountBanks_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageAccountBanks_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Accounts\ManageAccounts.ascx.cs">
+      <DependentUpon>ManageAccounts.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Accounts\ManageAccounts.ascx.designer.cs">
+      <DependentUpon>ManageAccounts.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Accounts\ManageAccounts_FormEdit.ascx.cs">
+      <DependentUpon>ManageAccounts_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Accounts\ManageAccounts_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageAccounts_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Currencies\ManageCurrencies.ascx.cs">
+      <DependentUpon>ManageCurrencies.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Currencies\ManageCurrencies.ascx.designer.cs">
+      <DependentUpon>ManageCurrencies.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Currencies\ManageCurrencies_FormEdit.ascx.cs">
+      <DependentUpon>ManageCurrencies_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Currencies\ManageCurrencies_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageCurrencies_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\ExchangeRates\ManageExchangeRates.ascx.cs">
+      <DependentUpon>ManageExchangeRates.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\ExchangeRates\ManageExchangeRates.ascx.designer.cs">
+      <DependentUpon>ManageExchangeRates.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\ExchangeRates\ManageExchangeRates_FormEdit.ascx.cs">
+      <DependentUpon>ManageExchangeRates_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\ExchangeRates\ManageExchangeRates_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageExchangeRates_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Accounts\Inputs\AccountInput.cs" />
+    <Compile Include="Web\Projects\Core\Accounts\Inputs\CurrencyInput.cs" />
+    <Compile Include="Web\Projects\Core\Companies\ManageCompanies.ascx.cs">
+      <DependentUpon>ManageCompanies.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Companies\ManageCompanies.ascx.designer.cs">
+      <DependentUpon>ManageCompanies.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Companies\ManageCompanies_FormEdit.ascx.cs">
+      <DependentUpon>ManageCompanies_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Companies\ManageCompanies_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageCompanies_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyBranches\ManageCompanyBranches.ascx.cs">
+      <DependentUpon>ManageCompanyBranches.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyBranches\ManageCompanyBranches.ascx.designer.cs">
+      <DependentUpon>ManageCompanyBranches.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyBranches\ManageCompanyBranches_FormEdit.ascx.cs">
+      <DependentUpon>ManageCompanyBranches_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyBranches\ManageCompanyBranches_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageCompanyBranches_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices.ascx.cs">
+      <DependentUpon>ManageCompanyPackageServices.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices.ascx.designer.cs">
+      <DependentUpon>ManageCompanyPackageServices.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices_FormEdit.ascx.cs">
+      <DependentUpon>ManageCompanyPackageServices_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\CompanyPackageServices\ManageCompanyPackageServices_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageCompanyPackageServices_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\FormConfigBase.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>ManageConfigs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\FormConfigEmail.ascx.cs">
+      <DependentUpon>FormConfigEmail.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\FormConfigEmail.ascx.designer.cs">
+      <DependentUpon>FormConfigEmail.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\FormInitDataFirst.ascx.cs">
+      <DependentUpon>FormInitDataFirst.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\FormInitDataFirst.ascx.designer.cs">
+      <DependentUpon>FormInitDataFirst.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageCompanyConfig2.ascx.cs">
+      <DependentUpon>ManageCompanyConfig2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageCompanyConfig2.ascx.designer.cs">
+      <DependentUpon>ManageCompanyConfig2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageCompanyConfig2_AccountConfig.ascx.cs">
+      <DependentUpon>ManageCompanyConfig2_AccountConfig.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageCompanyConfig2_AccountConfig.ascx.designer.cs">
+      <DependentUpon>ManageCompanyConfig2_AccountConfig.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageConfigs.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageConfigsControl.ascx.cs">
+      <DependentUpon>ManageConfigsControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageConfigsControl.ascx.designer.cs">
+      <DependentUpon>ManageConfigsControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageGlobalConfigs.ascx.cs">
+      <DependentUpon>ManageGlobalConfigs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageGlobalConfigs.ascx.designer.cs">
+      <DependentUpon>ManageGlobalConfigs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageGlobalConfigs_PageLoginConfig.ascx.cs">
+      <DependentUpon>ManageGlobalConfigs_PageLoginConfig.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Configs\ManageGlobalConfigs_PageLoginConfig.ascx.designer.cs">
+      <DependentUpon>ManageGlobalConfigs_PageLoginConfig.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Departments\ManageDepartments.ascx.cs">
+      <DependentUpon>ManageDepartments.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Departments\ManageDepartments.ascx.designer.cs">
+      <DependentUpon>ManageDepartments.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Departments\ManageDepartments_FormEdit.ascx.cs">
+      <DependentUpon>ManageDepartments_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Departments\ManageDepartments_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageDepartments_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Inputs\CompanyBranchInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\CompanyInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\DepartmentInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\GenderInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\JobTitleInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\LinkTypeInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\MonthInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\NotifyDialogSizeInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\NotifyTypeInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\PackageServiceInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\UserInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\YearInput.cs" />
+    <Compile Include="Web\Projects\Core\Inputs\YesNoInput.cs" />
+    <Compile Include="Web\Projects\Core\JobTitles\ManageJobTitles.ascx.cs">
+      <DependentUpon>ManageJobTitles.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitles\ManageJobTitles.ascx.designer.cs">
+      <DependentUpon>ManageJobTitles.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitles\ManageJobTitles_FormEdit.ascx.cs">
+      <DependentUpon>ManageJobTitles_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitles\ManageJobTitles_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageJobTitles_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitles\ManageJobTitles_Pers.ascx.cs">
+      <DependentUpon>ManageJobTitles_Pers.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitles\ManageJobTitles_Pers.ascx.designer.cs">
+      <DependentUpon>ManageJobTitles_Pers.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers.ascx.cs">
+      <DependentUpon>ManageJobTitleUsers.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers.ascx.designer.cs">
+      <DependentUpon>ManageJobTitleUsers.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers_FormEdit.ascx.cs">
+      <DependentUpon>ManageJobTitleUsers_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\JobTitleUsers\ManageJobTitleUsers_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageJobTitleUsers_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Links\ManageLinks.ascx.cs">
+      <DependentUpon>ManageLinks.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Links\ManageLinks.ascx.designer.cs">
+      <DependentUpon>ManageLinks.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Links\ManageLinks_FormEdit.ascx.cs">
+      <DependentUpon>ManageLinks_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Links\ManageLinks_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageLinks_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\LogActions\FormViewLogActionDetail.ascx.cs">
+      <DependentUpon>FormViewLogActionDetail.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\LogActions\FormViewLogActionDetail.ascx.designer.cs">
+      <DependentUpon>FormViewLogActionDetail.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\LogActions\ManageLogActions.ascx.cs">
+      <DependentUpon>ManageLogActions.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\LogActions\ManageLogActions.ascx.designer.cs">
+      <DependentUpon>ManageLogActions.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\LoginLogs\ManageLoginLogs.ascx.cs">
+      <DependentUpon>ManageLoginLogs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\LoginLogs\ManageLoginLogs.ascx.designer.cs">
+      <DependentUpon>ManageLoginLogs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Notifications\ManageNotifications.ascx.cs">
+      <DependentUpon>ManageNotifications.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Notifications\ManageNotifications.ascx.designer.cs">
+      <DependentUpon>ManageNotifications.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Notifications\ManageNotifications_FormEdit.ascx.cs">
+      <DependentUpon>ManageNotifications_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Notifications\ManageNotifications_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageNotifications_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Notifications\ManageNotifycationByUser.ascx.cs">
+      <DependentUpon>ManageNotifycationByUser.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Notifications\ManageNotifycationByUser.ascx.designer.cs">
+      <DependentUpon>ManageNotifycationByUser.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\PackageServices\ManagePackageServices.ascx.cs">
+      <DependentUpon>ManagePackageServices.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\PackageServices\ManagePackageServices.ascx.designer.cs">
+      <DependentUpon>ManagePackageServices.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\PackageServices\ManagePackageServices_FormEdit.ascx.cs">
+      <DependentUpon>ManagePackageServices_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\PackageServices\ManagePackageServices_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManagePackageServices_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\PackageServices\ManagePackageServices_Pers.ascx.cs">
+      <DependentUpon>ManagePackageServices_Pers.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\PackageServices\ManagePackageServices_Pers.ascx.designer.cs">
+      <DependentUpon>ManagePackageServices_Pers.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\FormGotoUser.ascx.cs">
+      <DependentUpon>FormGotoUser.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\FormGotoUser.ascx.designer.cs">
+      <DependentUpon>FormGotoUser.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\FormUpdateUser.ascx.cs">
+      <DependentUpon>FormUpdateUser.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\FormUpdateUser.ascx.designer.cs">
+      <DependentUpon>FormUpdateUser.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\ManageUsers.ascx.cs">
+      <DependentUpon>ManageUsers.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\ManageUsers.ascx.designer.cs">
+      <DependentUpon>ManageUsers.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\ManageUsers_FormEdit.ascx.cs">
+      <DependentUpon>ManageUsers_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\Users\ManageUsers_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageUsers_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\WeakPasswords\ManageWeakPasswords.ascx.cs">
+      <DependentUpon>ManageWeakPasswords.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\WeakPasswords\ManageWeakPasswords.ascx.designer.cs">
+      <DependentUpon>ManageWeakPasswords.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\Core\WeakPasswords\ManageWeakPasswords_FormEdit.ascx.cs">
+      <DependentUpon>ManageWeakPasswords_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\Core\WeakPasswords\ManageWeakPasswords_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManageWeakPasswords_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\Inputs\PartnerGroupInput.cs" />
+    <Compile Include="Web\Projects\CRM\Inputs\PartnerSourceInput.cs" />
+    <Compile Include="Web\Projects\CRM\Inputs\PartnerTypeInput.cs" />
+    <Compile Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups.ascx.cs">
+      <DependentUpon>ManagePartnerGroups.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups.ascx.designer.cs">
+      <DependentUpon>ManagePartnerGroups.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups_FormEdit.ascx.cs">
+      <DependentUpon>ManagePartnerGroups_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerGroups\ManagePartnerGroups_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManagePartnerGroups_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources.ascx.cs">
+      <DependentUpon>ManagePartnerSources.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources.ascx.designer.cs">
+      <DependentUpon>ManagePartnerSources.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources_FormEdit.ascx.cs">
+      <DependentUpon>ManagePartnerSources_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerSources\ManagePartnerSources_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManagePartnerSources_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\Partners\ManagePartners.ascx.cs">
+      <DependentUpon>ManagePartners.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\Partners\ManagePartners.ascx.designer.cs">
+      <DependentUpon>ManagePartners.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\Partners\ManagePartners_FormEdit.ascx.cs">
+      <DependentUpon>ManagePartners_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\Partners\ManagePartners_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManagePartners_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes.ascx.cs">
+      <DependentUpon>ManagePartnerTypes.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes.ascx.designer.cs">
+      <DependentUpon>ManagePartnerTypes.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes_FormEdit.ascx.cs">
+      <DependentUpon>ManagePartnerTypes_FormEdit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Projects\CRM\PartnerTypes\ManagePartnerTypes_FormEdit.ascx.designer.cs">
+      <DependentUpon>ManagePartnerTypes_FormEdit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Web\Resources\ckfinder\FileManager.aspx.cs">
+      <DependentUpon>FileManager.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Web\Resources\ckfinder\FileManager.aspx.designer.cs">
+      <DependentUpon>FileManager.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_AMS-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_AMS-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_AMS-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Caligraphic-Bold.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Caligraphic-Bold.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Caligraphic-Bold.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Caligraphic-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Caligraphic-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Caligraphic-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Fraktur-Bold.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Fraktur-Bold.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Fraktur-Bold.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Fraktur-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Fraktur-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Fraktur-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Bold.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Bold.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Bold.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-BoldItalic.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-BoldItalic.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-BoldItalic.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Italic.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Italic.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Italic.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Main-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Math-BoldItalic.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Math-BoldItalic.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Math-BoldItalic.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Math-Italic.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Math-Italic.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Math-Italic.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Bold.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Bold.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Bold.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Italic.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Italic.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Italic.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_SansSerif-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Script-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Script-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Script-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size1-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size1-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size1-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size2-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size2-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size2-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size3-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size3-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size3-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size4-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size4-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Size4-Regular.woff2" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Typewriter-Regular.ttf" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Typewriter-Regular.woff" />
+    <Content Include="Web\Resources\material\vendor\libs\quill\fonts\KaTeX_Typewriter-Regular.woff2" />
+    <Content Include="Web\Resources\es\dist\ej2-pdfviewer-lib\pdfium.wasm" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Services\PageError.aspx" />
+    <Content Include="Services\Error404.aspx" />
+    <Content Include="Services\JsLabel.aspx" />
+    <Content Include="Web\Resources\fonts\C39HrP48DhTt\C39HrP48DhTt.svg" />
+    <Content Include="Web\Resources\fonts\C39HrP48DhTt\preview.html" />
+    <Content Include="Web\Resources\fonts\C39HrP48DhTt\styles.css" />
+    <Content Include="Web\Resources\fonts\IDAutomationHC39M\IDAutomationHC39M.svg" />
+    <Content Include="Web\Resources\fonts\IDAutomationHC39M\preview.html" />
+    <Content Include="Web\Resources\fonts\IDAutomationHC39M\styles.css" />
+    <Content Include="Web\Resources\fonts\ds-digital-bold.ttf" />
+    <Content Include="Web\Resources\fonts\ds-digital-bold.woff" />
+    <None Include="packages.config" />
+    <Content Include="Web\Resources\fonts\C39HrP48DhTt\C39HrP48DhTt.eot" />
+    <Content Include="Web\Resources\fonts\C39HrP48DhTt\C39HrP48DhTt.ttf" />
+    <Content Include="Web\Resources\fonts\C39HrP48DhTt\C39HrP48DhTt.woff" />
+    <Content Include="Web\Resources\fonts\IDAutomationHC39M\IDAutomationHC39M.eot" />
+    <Content Include="Web\Resources\fonts\IDAutomationHC39M\IDAutomationHC39M.ttf" />
+    <Content Include="Web\Resources\fonts\IDAutomationHC39M\IDAutomationHC39M.woff" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\LICENSE" />
+    <Content Include="Web\Resources\ckfinder\userfiles\.htaccess" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core.Api\Core.Api.Drivers\Core.Api.Drivers.csproj">
+      <Project>{cd3ffefe-47ae-4444-98dc-ced1080a4017}</Project>
+      <Name>Core.Api.Drivers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Business\Core.Business.csproj">
+      <Project>{77ae2787-635c-48ca-ad29-60484850f894}</Project>
+      <Name>Core.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Settings\Core.Settings.csproj">
+      <Project>{93d248f7-3512-4df5-86fd-4feea9010c5a}</Project>
+      <Name>Core.Settings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Sites.Libraries\Core.Sites.Libraries.csproj">
+      <Project>{ae81032b-3bf7-4351-9250-49c19193d7dd}</Project>
+      <Name>Core.Sites.Libraries</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Sites.Hubs\Core.Sites.Hubs.csproj">
+      <Project>{f70cf875-5da1-450c-bd45-ba66222e0083}</Project>
+      <Name>Core.Sites.Hubs</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core\Core.csproj">
+      <Project>{60ebed1d-8e49-4a7c-8099-e7d1870ac852}</Project>
+      <Name>Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Login.aspx" />
+    <Content Include="Main.aspx" />
+    <Content Include="Services\Ajax.aspx" />
+    <Content Include="Services\Empty.aspx" />
+    <Content Include="Web\Resources\ckfinder\changelog.txt" />
+    <Content Include="Web\Resources\ckfinder\ckfinder.html" />
+    <Content Include="Web\Resources\ckfinder\ckfinder.js" />
+    <Content Include="Web\Resources\ckfinder\ckfinder_v1.js" />
+    <Content Include="Web\Resources\ckfinder\config.ascx" />
+    <Content Include="Web\Resources\ckfinder\config.js" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\connector.aspx" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\bg.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\ca.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\cs.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\cy.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\da.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\de.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\el.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\en.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\eo.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\es-mx.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\es.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\et.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\fa.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\fi.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\fr.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\gu.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\he.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\hi.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\hr.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\hu.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\it.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\ja.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\lt.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\lv.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\nb.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\nl.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\nn.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\no.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\pl.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\pt-br.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\ro.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\ru.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\sk.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\sl.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\sr.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\sv.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\tr.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\vi.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\zh-cn.xml" />
+    <Content Include="Web\Resources\ckfinder\core\connector\aspx\lang\zh-tw.xml" />
+    <Content Include="Web\Resources\ckfinder\FileManager.aspx" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\014.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\015.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\cs\index.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\014.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\015.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\en\index.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\001.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\002.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\003.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\004.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\005.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\006.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\007.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\008.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\009.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\010.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\011.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\012.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\013.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\014.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\015.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\016.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\017.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\018.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\019.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\images\020.png" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\es-mx\index.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\001.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\002.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\003.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\004.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\005.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\006.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\007.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\008.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\009.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\010.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\011.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\012.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\013.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\014.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\015.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\016.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\017.gif" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\018.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\019.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\images\020.png" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\es\index.html" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\002.gif" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\003.gif" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_basket_clear.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_basket_drag.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_basket_empty.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_basket_file_menu.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_basket_remove.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_already_exists.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_copied.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_delete.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_display_01.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_display_02.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_display_03.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_display_04.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_drag_copy.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_drag_move.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_menu.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_moved.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_pane.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_rename.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_resize.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_resize_both.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_resize_new.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_resize_overwrite.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_resize_resized.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_resize_thumbnails.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_select_hovered.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_select_selected.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_select_unselected.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_view_list.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_file_view_thumbnails.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_collapse.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_copied_from_basket.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_delete.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_expand.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_loading.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_menu.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_moved_from_basket.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_new.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_pane.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_rename.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_folder_select.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_interface.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_menu_arrow.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_menu_arrows.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_resize_lock.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_resize_reset.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_resize_unlock.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_settings.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_status_empty.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_status_file.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_status_folder.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_toolbar.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_toolbar_help.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_toolbar_refresh.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_upload_01.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_upload_03.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_upload_04.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_upload_09.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\images\CKFinder_upload_10.png" />
+    <Content Include="Web\Resources\ckfinder\help\files\other\help.css" />
+    <Content Include="Web\Resources\ckfinder\help\files\other\help.js" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\001.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\002.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\003.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\004.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\005.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\006.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\007.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\008.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\009.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\010.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\011.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\012.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\013.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\014.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\015.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\016.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\017.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\018.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\019.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\images\020.gif" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\fi\index.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\001.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\002.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\003.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\004.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\005.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\006.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\007.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\008.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\009.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\010.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\011.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\012.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\013.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\014.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\015.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\016.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\017.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\018.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\019.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\images\020.gif" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\lt\index.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\001.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\002.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\003.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\004.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\005.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\006.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\007.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\008.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\009.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\010.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\011.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\012.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\013.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\014.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\015.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\header.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\license.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\suggestions.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\files\toc.html" />
+    <Content Include="Web\Resources\ckfinder\help\pl\index.html" />
+    <Content Include="Web\Resources\ckfinder\install.txt" />
+    <Content Include="Web\Resources\ckfinder\lang\bg.js" />
+    <Content Include="Web\Resources\ckfinder\lang\ca.js" />
+    <Content Include="Web\Resources\ckfinder\lang\cs.js" />
+    <Content Include="Web\Resources\ckfinder\lang\cy.js" />
+    <Content Include="Web\Resources\ckfinder\lang\da.js" />
+    <Content Include="Web\Resources\ckfinder\lang\de.js" />
+    <Content Include="Web\Resources\ckfinder\lang\el.js" />
+    <Content Include="Web\Resources\ckfinder\lang\en.js" />
+    <Content Include="Web\Resources\ckfinder\lang\eo.js" />
+    <Content Include="Web\Resources\ckfinder\lang\es-mx.js" />
+    <Content Include="Web\Resources\ckfinder\lang\es.js" />
+    <Content Include="Web\Resources\ckfinder\lang\et.js" />
+    <Content Include="Web\Resources\ckfinder\lang\fa.js" />
+    <Content Include="Web\Resources\ckfinder\lang\fi.js" />
+    <Content Include="Web\Resources\ckfinder\lang\fr.js" />
+    <Content Include="Web\Resources\ckfinder\lang\gu.js" />
+    <Content Include="Web\Resources\ckfinder\lang\he.js" />
+    <Content Include="Web\Resources\ckfinder\lang\hi.js" />
+    <Content Include="Web\Resources\ckfinder\lang\hr.js" />
+    <Content Include="Web\Resources\ckfinder\lang\hu.js" />
+    <Content Include="Web\Resources\ckfinder\lang\it.js" />
+    <Content Include="Web\Resources\ckfinder\lang\ja.js" />
+    <Content Include="Web\Resources\ckfinder\lang\lt.js" />
+    <Content Include="Web\Resources\ckfinder\lang\lv.js" />
+    <Content Include="Web\Resources\ckfinder\lang\nb.js" />
+    <Content Include="Web\Resources\ckfinder\lang\nl.js" />
+    <Content Include="Web\Resources\ckfinder\lang\nn.js" />
+    <Content Include="Web\Resources\ckfinder\lang\no.js" />
+    <Content Include="Web\Resources\ckfinder\lang\pl.js" />
+    <Content Include="Web\Resources\ckfinder\lang\pt-br.js" />
+    <Content Include="Web\Resources\ckfinder\lang\ro.js" />
+    <Content Include="Web\Resources\ckfinder\lang\ru.js" />
+    <Content Include="Web\Resources\ckfinder\lang\sk.js" />
+    <Content Include="Web\Resources\ckfinder\lang\sl.js" />
+    <Content Include="Web\Resources\ckfinder\lang\sr.js" />
+    <Content Include="Web\Resources\ckfinder\lang\sv.js" />
+    <Content Include="Web\Resources\ckfinder\lang\tr.js" />
+    <Content Include="Web\Resources\ckfinder\lang\vi.js" />
+    <Content Include="Web\Resources\ckfinder\lang\zh-cn.js" />
+    <Content Include="Web\Resources\ckfinder\lang\zh-tw.js" />
+    <Content Include="Web\Resources\ckfinder\lang\_translationstatus.txt" />
+    <Content Include="Web\Resources\ckfinder\license.txt" />
+    <Content Include="Web\Resources\ckfinder\plugins\dummy\lang\en.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\dummy\lang\pl.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\dummy\plugin.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\addon\mode\overlay.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\lib\codemirror.css" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\lib\codemirror.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\clike\clike.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\css\css.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\htmlmixed\htmlmixed.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\javascript\javascript.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\markdown\markdown.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\perl\perl.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\python\python.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\rst\rst.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\ruby\ruby.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\sass\sass.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\sql\sql.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\stex\stex.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\codemirror\mode\xml\xml.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\fileeditor\plugin.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\flashupload\flash\Uploader.swf" />
+    <Content Include="Web\Resources\ckfinder\plugins\flashupload\Uploader.html" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\colorbox.css" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\border.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\controls.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomCenter.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomLeft.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderBottomRight.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderMiddleLeft.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderMiddleRight.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopCenter.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopLeft.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\ie6\borderTopRight.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\loading.gif" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\loading_background.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\images\overlay.png" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\jquery.colorbox-min.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\jquery.min.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\gallery\colorbox\license.txt" />
+    <Content Include="Web\Resources\ckfinder\plugins\imageresize\images\mini.gif" />
+    <Content Include="Web\Resources\ckfinder\plugins\imageresize\plugin.js" />
+    <Content Include="Web\Resources\ckfinder\plugins\watermark\logo.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\app.css" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\host.css" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\ckffolder.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\ckffolderopened.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\ckfminus.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\ckfnothumb.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\ckfplus.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons.png" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\ai.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\avi.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\bmp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\cs.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\default.icon.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\dll.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\doc.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\docx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\exe.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\fla.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\gif.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\jpg.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\js.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\mdb.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\mp3.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\ogg.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\pdf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\ppt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\pptx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\rdp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\swf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\swt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\txt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\vsd.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\xls.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\xlsx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\xml.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\16\zip.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\ai.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\avi.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\bmp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\cs.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\default.icon.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\dll.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\doc.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\docx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\exe.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\fla.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\gif.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\jpg.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\js.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\mdb.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\mp3.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\ogg.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\ogg.png" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\pdf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\ppt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\pptx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\rdp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\swf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\swt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\txt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\vsd.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\xls.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\xlsx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\xml.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\icons\32\zip.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\loaders\16x16.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\loaders\32x32.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\spacer.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\sprites.png" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\sprites_ie6.png" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\add.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\clear_basket.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\delete.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\download.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\help.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\maximize.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\refresh.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\settings.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\images\toolbar\view.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\richcombo.css" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\skin.js" />
+    <Content Include="Web\Resources\ckfinder\skins\kama\uipanel.css" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\app.css" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\host.css" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\ckffolder.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\ckffolderopened.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\ckfminus.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\ckfnothumb.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\ckfplus.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\dialog_sides.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\dialog_sides.png" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\dialog_sides_rtl.png" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons.png" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\ai.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\avi.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\bmp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\cs.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\default.icon.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\dll.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\doc.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\docx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\exe.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\fla.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\gif.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\jpg.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\js.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\mdb.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\mp3.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\pdf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\ppt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\pptx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\rdp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\swf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\swt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\txt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\vsd.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\xls.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\xlsx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\xml.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\16\zip.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\ai.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\avi.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\bmp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\cs.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\default.icon.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\dll.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\doc.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\docx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\exe.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\fla.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\gif.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\jpg.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\js.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\mdb.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\mp3.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\pdf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\ppt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\pptx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\rdp.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\swf.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\swt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\txt.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\vsd.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\xls.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\xlsx.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\xml.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\icons\32\zip.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\loaders\16x16.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\loaders\32x32.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\spacer.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\sprites.png" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\sprites_ie6.png" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\add.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\clear_basket.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\delete.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\download.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\help.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\maximize.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\refresh.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\settings.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar\view.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\images\toolbar_start.gif" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\richcombo.css" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\skin.js" />
+    <Content Include="Web\Resources\ckfinder\skins\v1\uipanel.css" />
+    <Content Include="Web\Resources\ckfinder\translations.txt" />
+    <Content Include="Web\Resources\Scripts\CoreAjax.js" />
+    <Content Include="Web\Resources\Scripts\linq\linq.min.js" />
+    <Content Include="Web\Resources\Scripts\linq\reference.htm" />
+    <Content Include="Web\Resources\Scripts\ModuleBase.js" />
+    <Content Include="Web\Resources\Scripts\ModuleGrid.js" />
+    <Content Include="Web\Resources\Scripts\ModuleGrid_FormEdit.js" />
+    <Content Include="Web\Resources\Scripts\NotificationCenter.js" />
+    <Content Include="Web\Resources\Scripts\UrlState.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\PublishProfiles\" />
+    <Folder Include="Web\Resources\ckfinder\plugins\fileeditor\bin\Debug\" />
+    <Folder Include="Web\Resources\ckfinder\plugins\fileeditor\bin\Release\" />
+    <Folder Include="Web\Resources\ckfinder\plugins\imageresize\bin\Debug\" />
+    <Folder Include="Web\Resources\ckfinder\plugins\imageresize\bin\Release\" />
+    <Folder Include="Web\Resources\ckfinder\plugins\watermark\bin\Debug\" />
+    <Folder Include="Web\Resources\ckfinder\plugins\watermark\bin\Release\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Ad-Hoc|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:41356/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

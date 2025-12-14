@@ -1,0 +1,2 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ManagePackageServices_FormEdit.ascx.cs" Inherits="Core.Sites.Apps.Web.Projects.Core.PackageServices.ManagePackageServices_FormEdit" %>
+<%= TextBox(f => f.Name, 100) %>

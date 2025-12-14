@@ -1,0 +1,433 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AE81032B-3BF7-4351-9250-49C19193D7DD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Core.Sites.Libraries</RootNamespace>
+    <AssemblyName>Core.Sites.Libraries</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Ad-Hoc|AnyCPU'">
+    <OutputPath>bin\Ad-Hoc\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Aspose.Cells">
+      <HintPath>..\Core\Refferences\Aspose.Cells.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.10.1.1\lib\net461\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="CKFinder">
+      <HintPath>..\Core.Sites.Apps\Web\Resources\ckfinder\bin\CKFinder.dll</HintPath>
+    </Reference>
+    <Reference Include="Core.StwLicense">
+      <HintPath>..\Core\Refferences\Core.StwLicense.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=6.2.7.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.2.7\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="FirebaseAdmin, Version=3.0.0.0, Culture=neutral, PublicKeyToken=97c8d00c348326ed, processorArchitecture=MSIL">
+      <HintPath>..\packages\FirebaseAdmin.3.0.0\lib\net462\FirebaseAdmin.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.Gax, Version=4.8.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Api.Gax.4.8.0\lib\net462\Google.Api.Gax.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.Gax.Rest, Version=4.8.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Api.Gax.Rest.4.8.0\lib\net462\Google.Api.Gax.Rest.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis, Version=1.67.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.1.67.0\lib\net462\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth, Version=1.67.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Auth.1.67.0\lib\net462\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core, Version=1.67.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Core.1.67.0\lib\net462\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.15\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.7.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=7.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.7.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.CodeDom, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.CodeDom.7.0.0\lib\net462\System.CodeDom.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZaloDotNetSDK, Version=2.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\vng.zalo.ZaloDotNetSDK.2.1.2\lib\net452\ZaloDotNetSDK.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppSetting.cs" />
+    <Compile Include="AppSetting.ReportExcel.cs">
+      <DependentUpon>AppSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Attributes\NeedValidateCompanyAttribute.cs" />
+    <Compile Include="Business\AccessControlProvider.cs" />
+    <Compile Include="Business\AccountSession.cs">
+      <DependentUpon>IMemberSession.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\ApiController.cs" />
+    <Compile Include="Business\ApiToServer.cs" />
+    <Compile Include="Business\CompanyCenter\CompanySettingInWorker.cs" />
+    <Compile Include="Business\CompanyCenter\SendBirthday.cs">
+      <DependentUpon>SendBirthdayCenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\CompanyCenter\SendBirthdayCenter.cs" />
+    <Compile Include="Business\CompanyCenter\SendBirthdayEmail.cs">
+      <DependentUpon>SendBirthday.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Caches\CacheMenu.cs" />
+    <Compile Include="JControls\JForm.cs" />
+    <Compile Include="JControls\JLine.cs" />
+    <Compile Include="JControls\JSearch.cs" />
+    <Compile Include="SControls\FloatLabelType.cs" />
+    <Compile Include="SControls\SButton.cs" />
+    <Compile Include="SControls\SButton2.cs" />
+    <Compile Include="SControls\SCheckbox.cs" />
+    <Compile Include="SControls\SCodeInput.cs" />
+    <Compile Include="SControls\SColorPicker.cs" />
+    <Compile Include="SControls\SDatePicker.cs" />
+    <Compile Include="SControls\SDropdown.cs" />
+    <Compile Include="SControls\SFile.cs" />
+    <Compile Include="SControls\SGrid.cs" />
+    <Compile Include="SControls\SImage.cs" />
+    <Compile Include="SControls\SInputBase.cs" />
+    <Compile Include="SControls\SMaskedTextBox.cs" />
+    <Compile Include="SControls\SModule.cs" />
+    <Compile Include="SControls\SNumericTextBox.cs" />
+    <Compile Include="SControls\SOption.cs" />
+    <Compile Include="SControls\SRadio.cs" />
+    <Compile Include="SControls\SRichTextEditor.cs" />
+    <Compile Include="SControls\SSelect.cs" />
+    <Compile Include="SControls\SSelectEnum.cs" />
+    <Compile Include="SControls\SSelectInput.cs" />
+    <Compile Include="SControls\SSelectModel.cs" />
+    <Compile Include="SControls\STable.cs" />
+    <Compile Include="SControls\STextArea.cs" />
+    <Compile Include="SControls\STextBox.cs" />
+    <Compile Include="Utilities\Sites\GridModule.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Utilities\Sites\Menus\GroupMenu.cs" />
+    <Compile Include="Business\Logs\FieldConverter.Default.cs">
+      <DependentUpon>FieldConverter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\Logs\FieldConverter.Enum.cs">
+      <DependentUpon>FieldConverter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Menus\MenuItem.cs" />
+    <Compile Include="Utilities\Sites\Menus\MenuItemBase.cs" />
+    <Compile Include="Utilities\Sites\Menus\MenuTop.cs" />
+    <Compile Include="Business\PathItem.cs" />
+    <Compile Include="Business\WebCenter.Worker.CreateJob.CreateLogDate.cs">
+      <DependentUpon>WebCenter.Worker.CreateJob.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.CreateJob.CreateLogMonth.cs">
+      <DependentUpon>WebCenter.Worker.CreateJob.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.Three.cs">
+      <DependentUpon>WebCenter.Worker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.Three.JobBirthdayMailCreate.cs">
+      <DependentUpon>WebCenter.Worker.Three.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Caches\CacheLanguage.cs" />
+    <Compile Include="Business\IContext.cs" />
+    <Compile Include="Business\IMemberSession.cs" />
+    <Compile Include="Business\ISiteSession.cs" />
+    <Compile Include="Business\LabelContext.cs" />
+    <Compile Include="Business\Logs\FieldConverter.cs" />
+    <Compile Include="Business\Logs\FieldConverterAttribute.cs" />
+    <Compile Include="Business\ModuleAttribute.cs" />
+    <Compile Include="Business\PortalContext.cs" />
+    <Compile Include="Business\PortalContext.CurrentUser.cs">
+      <DependentUpon>PortalContext.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\SiteAccountSession.cs">
+      <DependentUpon>ISiteSession.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.cs" />
+    <Compile Include="Business\WebCenter.Send.SendNotification.cs">
+      <DependentUpon>WebCenter.Worker.Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Start.0.Worker.cs">
+      <DependentUpon>WebCenter.Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Start.1.CompanyConfig.cs">
+      <DependentUpon>WebCenter.Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Start.10.ApiWebHubDriver.cs">
+      <DependentUpon>WebCenter.Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Start.2.GlobalConfig.cs">
+      <DependentUpon>WebCenter.Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Start.3.FireBase.cs">
+      <DependentUpon>WebCenter.Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Start.cs">
+      <DependentUpon>WebCenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.CreateJob.cs">
+      <DependentUpon>WebCenter.Worker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.cs">
+      <DependentUpon>WebCenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.One.CreateNewLabel.cs">
+      <DependentUpon>WebCenter.Worker.One.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.One.cs">
+      <DependentUpon>WebCenter.Worker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.Send.cs">
+      <DependentUpon>WebCenter.Worker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.Send.WorkerEmail.cs">
+      <DependentUpon>WebCenter.Worker.Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.Send.WorkerFireBase.cs">
+      <DependentUpon>WebCenter.Worker.Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Business\WebCenter.Worker.Send.WorkerSms.cs">
+      <DependentUpon>WebCenter.Worker.Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Caches\CacheCompanyConfig.cs" />
+    <Compile Include="Caches\CacheConfig.cs" />
+    <Compile Include="Caches\CacheGlobalConfig.cs" />
+    <Compile Include="Caches\CachePackageServices.cs" />
+    <Compile Include="Helpers\CompanyHelper.cs" />
+    <Compile Include="Helpers\EPPlusHelper.cs" />
+    <Compile Include="Helpers\ExportExcelHelper.cs" />
+    <Compile Include="Helpers\IDataSourceFilterOrgHelper.cs" />
+    <Compile Include="Helpers\LabelHelper.cs" />
+    <Compile Include="Helpers\LogEntityHelper.cs" />
+    <Compile Include="Helpers\LogFileHelper.cs" />
+    <Compile Include="Helpers\NotificationHelper.cs" />
+    <Compile Include="Helpers\NotificationHelper.MenuLeft.cs">
+      <DependentUpon>NotificationHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\TriggerHelper.cs" />
+    <Compile Include="Helpers\UserHelper.cs" />
+    <Compile Include="NotDoneAttribute.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UrlHelper.cs" />
+    <Compile Include="Utilities\AjaxRequireHasPermissionAttribute.cs" />
+    <Compile Include="Utilities\ApiGlobal.cs" />
+    <Compile Include="Utilities\CacheUrl.cs" />
+    <Compile Include="Utilities\FileDownloadAttribute.cs" />
+    <Compile Include="Utilities\FileResult.cs" />
+    <Compile Include="Utilities\DefaultGlobal.cs" />
+    <Compile Include="Utilities\MimeType.cs" />
+    <Compile Include="Utilities\Sites\IPdfModule.cs" />
+    <Compile Include="Utilities\Sites\PortalModule.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Utilities\Sites\ProviderLanguage.cs" />
+    <Compile Include="Utilities\Sites\Reports\ExcelBinderBase.cs" />
+    <Compile Include="Utilities\Sites\Reports\ExcelBinderType.cs" />
+    <Compile Include="Utilities\Sites\Reports\Extensions\CellExtension.cs" />
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\ColumnConfig.cs" />
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\ColumnDateConfig.cs">
+      <DependentUpon>ColumnConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\ColumnHtmlConfig.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>ColumnConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\ColumnMoneyConfig.cs">
+      <DependentUpon>ColumnConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\ColumnTimeConfig.cs">
+      <DependentUpon>ColumnConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\ColumnTrueFalseConfig.cs">
+      <DependentUpon>ColumnConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\FindColumnConfigChain.cs" />
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\FindColumnDateConfigChain.cs">
+      <DependentUpon>FindColumnConfigChain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\FindColumnHtmlConfigChain.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>FindColumnConfigChain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\FindColumnMoneyConfigChain.cs">
+      <DependentUpon>FindColumnConfigChain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\FindColumnTimeConfigChain.cs">
+      <DependentUpon>FindColumnConfigChain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\FindColumnTrueFalseConfigChain.cs">
+      <DependentUpon>FindColumnConfigChain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\GridBinder.cs" />
+    <Compile Include="Utilities\Sites\Reports\GridBinderProviders\GridBinder.Designer.cs">
+      <DependentUpon>GridBinder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\Sites\Reports\IFormTarget.cs" />
+    <Compile Include="Utilities\Sites\Reports\ReportCenter.cs" />
+    <Compile Include="Utilities\Sites\Reports\ReportColumnInfoAttribute.cs" />
+    <Compile Include="Utilities\Sites\Reports\ReportInfoAttribute.cs" />
+    <Compile Include="Utilities\Sites\RewriteAspx.cs" />
+    <Compile Include="Utilities\Sites\ResourceAttribute.cs" />
+    <Compile Include="Utilities\CurrencyConverter.cs" />
+    <Compile Include="Utilities\Sites\RouterModule.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Utilities\ValidateCompanyAttribute.cs" />
+    <Compile Include="Utilities\ValidateUserAttribute.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core.Api\Core.Api.Drivers\Core.Api.Drivers.csproj">
+      <Project>{cd3ffefe-47ae-4444-98dc-ced1080a4017}</Project>
+      <Name>Core.Api.Drivers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Business\Core.Business.csproj">
+      <Project>{77ae2787-635c-48ca-ad29-60484850f894}</Project>
+      <Name>Core.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core.Settings\Core.Settings.csproj">
+      <Project>{93d248f7-3512-4df5-86fd-4feea9010c5a}</Project>
+      <Name>Core.Settings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core\Core.csproj">
+      <Project>{60ebed1d-8e49-4a7c-8099-e7d1870ac852}</Project>
+      <Name>Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

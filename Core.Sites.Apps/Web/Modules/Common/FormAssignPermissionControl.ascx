@@ -1,0 +1,2 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="FormAssignPermissionControl.ascx.cs" Inherits="Core.Sites.Apps.Web.Modules.Common.FormAssignPermissionControl" %>
+<web:Accordions runat="server" ID="accordions"></web:Accordions>

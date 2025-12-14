@@ -1,0 +1,2 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="ManageWeakPasswords_FormEdit.ascx.cs" Inherits="Core.Sites.Apps.Web.Projects.Core.WeakPasswords.ManageWeakPasswords_FormEdit" %>
+<%= TextBox(f => f.Password, 120) %>

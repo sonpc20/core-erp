@@ -1,0 +1,314 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{77AE2787-635C-48CA-AD29-60484850F894}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Core.Business</RootNamespace>
+    <AssemblyName>Core.Business</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Ad-Hoc|AnyCPU'">
+    <OutputPath>bin\Ad-Hoc\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=6.2.7.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.2.7\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Caches\CacheLabelItem.cs" />
+    <Compile Include="Const.App.cs">
+      <DependentUpon>Const.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Const.cs" />
+    <Compile Include="Entities\Acc\Account.cs" />
+    <Compile Include="Entities\Acc\AccountBank.cs" />
+    <Compile Include="Entities\Acc\AccountSummary.cs" />
+    <Compile Include="Entities\Acc\AccountSummaryByDay.cs" />
+    <Compile Include="Entities\Acc\AccountSummaryByMonth.cs" />
+    <Compile Include="Entities\Acc\AccountSummaryInvoice.cs" />
+    <Compile Include="Entities\Acc\AccountSummaryInvoiceByDay.cs" />
+    <Compile Include="Entities\Acc\AccountSummaryInvoiceByMonth.cs" />
+    <Compile Include="Entities\Acc\FormulaBuilder.cs" />
+    <Compile Include="Entities\Acc\FormulaBuilderDetail.cs" />
+    <Compile Include="Entities\Acc\Currency.cs" />
+    <Compile Include="Entities\Acc\ExchangeRate.cs" />
+    <Compile Include="Entities\Acc\FormulaBuilderDetailAccount.cs" />
+    <Compile Include="Entities\Company.Config.Accounter.cs">
+      <DependentUpon>Company.Config.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Company.Config.Email.cs">
+      <DependentUpon>Company.Config.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Company.Config.Printer.cs">
+      <DependentUpon>Company.Config.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Company.Config.Sms.cs">
+      <DependentUpon>Company.Config.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\CompanyBranch.cs" />
+    <Compile Include="Entities\CRM\Partner.cs" />
+    <Compile Include="Entities\CRM\PartnerGroup.cs" />
+    <Compile Include="Entities\CRM\PartnerSource.cs" />
+    <Compile Include="Entities\CRM\PartnerType.cs" />
+    <Compile Include="Entities\CRM\PartnerUser.cs" />
+    <Compile Include="Entities\IOrgEntity.cs" />
+    <Compile Include="Entities\SummaryReport.cs" />
+    <Compile Include="Entities\Department.cs" />
+    <Compile Include="Entities\Icon.cs" />
+    <Compile Include="Entities\JobTitle.cs" />
+    <Compile Include="Entities\JobTitlePermission.cs">
+      <DependentUpon>JobTitle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\JobTitleUser.cs">
+      <DependentUpon>JobTitle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\LogDate.cs" />
+    <Compile Include="Entities\LogMonth.cs" />
+    <Compile Include="Entities\MenuExtend.cs" />
+    <Compile Include="Entities\ObjectType.cs" />
+    <Compile Include="Entities\ObjectType.SendCallbackAttribute.cs">
+      <DependentUpon>ObjectType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Admin\WeakPassword.cs" />
+    <Compile Include="Entities\Company.Config.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>Company.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Company.cs" />
+    <Compile Include="Entities\Company.designer.cs">
+      <DependentUpon>Company.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\CompanyConfig.cs">
+      <DependentUpon>Company.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\CompanyPackageService.cs">
+      <DependentUpon>Company.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\CompanyPackageService.designer.cs">
+      <DependentUpon>CompanyPackageService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\GlobalConfig.cs" />
+    <Compile Include="Entities\IClientId.cs" />
+    <Compile Include="Entities\IClientInfo.cs" />
+    <Compile Include="Entities\ICompanyValidate.cs" />
+    <Compile Include="Entities\IConfig.cs" />
+    <Compile Include="Entities\Identity.cs" />
+    <Compile Include="Entities\Label.cs" />
+    <Compile Include="Entities\Label.designer.cs">
+      <DependentUpon>Label.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Language.cs" />
+    <Compile Include="Entities\Link.cs" />
+    <Compile Include="Entities\Log\Log.Action.cs" />
+    <Compile Include="Entities\MapType.cs" />
+    <Compile Include="Entities\PackageService.cs">
+      <DependentUpon>CompanyPackageService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\PackageServiceModule.cs">
+      <DependentUpon>PackageService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Permission.cs">
+      <DependentUpon>UserPermission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Permission.designer.cs">
+      <DependentUpon>Permission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Role.cs" />
+    <Compile Include="Entities\WH\Item.cs" />
+    <Compile Include="Entities\WH\ItemInventory.cs" />
+    <Compile Include="Entities\WH\ItemInventoryWarehouse.cs" />
+    <Compile Include="Entities\WH\ItemSnapshot.cs" />
+    <Compile Include="Entities\WH\ItemTransaction.cs" />
+    <Compile Include="Entities\WH\ReportItemInventory.cs" />
+    <Compile Include="Entities\Workers\LogDate.cs" />
+    <Compile Include="Entities\Workers\LogMonth.cs" />
+    <Compile Include="Entities\Send\CallbackProvider.cs" />
+    <Compile Include="Entities\Send\Email.cs">
+      <DependentUpon>Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Send\Enum\EmailProvider.cs" />
+    <Compile Include="Entities\Send\Enum\SendState.cs" />
+    <Compile Include="Entities\Send\Enum\SendResult.cs" />
+    <Compile Include="Entities\Send\Enum\TypeCallbackProvider.cs" />
+    <Compile Include="Entities\Send\FireBase.cs">
+      <DependentUpon>Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Send\Send.cs" />
+    <Compile Include="Entities\Send\Sms.cs">
+      <DependentUpon>Send.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\User.Column.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\User.cs" />
+    <Compile Include="Entities\User.designer.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\User.LoginLog.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\User.MobileSession.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\User.PrintConfig.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\User.Session.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\UserConfig.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\UserPermission.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Notification.cs" />
+    <Compile Include="Entities\Workers\Trigger.cs" />
+    <Compile Include="Entities\Workers\WorkerItem.cs" />
+    <Compile Include="EnumCenter.cs" />
+    <Compile Include="Enums\ColorSystem.cs" />
+    <Compile Include="Enums\DateViewReport.cs" />
+    <Compile Include="Enums\DayOfWeek.cs" />
+    <Compile Include="Enums\Gallon.cs" />
+    <Compile Include="Enums\OpenFrom.cs" />
+    <Compile Include="Enums\PeriodNotify.cs" />
+    <Compile Include="Enums\Quarter.cs" />
+    <Compile Include="Enums\Salutation.cs" />
+    <Compile Include="Enums\Gender.cs" />
+    <Compile Include="Enums\WorkState.cs" />
+    <Compile Include="Enums\YesNo.cs" />
+    <Compile Include="Identitier\CRM\PartnerIdentity.cs" />
+    <Compile Include="Identitier\IdentityHelper.cs" />
+    <Compile Include="Identitier\Users\EmployeeIdentity.cs" />
+    <Compile Include="IHubHelper.cs" />
+    <Compile Include="IRow.cs" />
+    <Compile Include="MainDb.cs" />
+    <Compile Include="MainDbStore.cs" />
+    <Compile Include="Mappers\CompanyMapper.cs" />
+    <Compile Include="Mappers\DateMapper.cs" />
+    <Compile Include="Mappers\EntityMapper.cs" />
+    <Compile Include="Mappers\EnumMapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\Accumulated.cs" />
+    <Compile Include="Services\Query.cs" />
+    <Compile Include="Services\FireBase.cs" />
+    <Compile Include="Services\FireTrigger.cs" />
+    <Compile Include="Services\IQueryFilterOrg.cs" />
+    <Compile Include="Services\ReportAccumulated.cs" />
+    <Compile Include="Services\Request.cs" />
+    <Compile Include="Services\SqlBuilder.cs" />
+    <Compile Include="Services\Templates\TemplateAttribute.cs" />
+    <Compile Include="TableId.cs" />
+    <Compile Include="UserCookie.cs" />
+    <Compile Include="UserDevice.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core.Settings\Core.Settings.csproj">
+      <Project>{93d248f7-3512-4df5-86fd-4feea9010c5a}</Project>
+      <Name>Core.Settings</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core\Core.csproj">
+      <Project>{60ebed1d-8e49-4a7c-8099-e7d1870ac852}</Project>
+      <Name>Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
